@@ -1,0 +1,10 @@
+*/.cache
+*/.repo
+*.a*
+*.o*
+*.obj*
+*.so*
+*.d*
+*.bin*
+*.elf*
+*.pyc*

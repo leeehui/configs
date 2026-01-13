@@ -1,0 +1,12 @@
+theme = "bogster"
+[editor]
+true-color = true
+[editor.file-picker]
+hidden = false
+[keys.insert]
+"esc" = ["normal_mode", ":wa"]
+[keys.normal]
+X = "extend_line_above" 
+space.n = [":insert-output echo %{buffer_name}:%{cursor_line}", "yank_to_clipboard", "delete_selection", "goto_line_start"]
+space.m = [":insert-output echo br s -f %{buffer_name} -l %{cursor_line}", "yank_to_clipboard", "delete_selection", "goto_line_start"]
+space.t = ["split_selection_on_newline", ":sort"]

@@ -1,0 +1,28 @@
+#!/bin/sh
+
+server_name=server
+server_ip=127.0.0.1
+common_path=
+
+tmux kill-server
+
+tmux new-session -d -s work
+
+tmux rename-window -t work:1 driver 
+tmux send-keys -t work:1 C-m "sshfs $server_name@$server_ip:~/remote remote/ " C-m
+tmux select-pane -t 1 && tmux send-keys C-m "echo "do something"" C-m
+tmux select-pane -t 1 && tmux split-window -h
+
+tmux new-window -t work:2 -n test
+tmux select-pane -t 1 && tmux send-keys C-m "echo "do something"" C-m
+tmux select-pane -t 1 && tmux split-window -v
+sleep 0.1 # why ???
+tmux select-pane -t 2 && tmux send-keys C-m "echo "do something"" C-m
+
+
+tmux new-session -d -s random
+# almost same as above
+#
+
+tmux attach-session -t work
+exit 0
